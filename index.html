@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siklus Ku</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d6455d">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Siklus Ku">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1f2933;--mute:#6b7785;--rose:#d6455d;--roseSoft:#f9d4da;--pred:#f6cdd3;--fert:#cdeee9;--ovu:#2a9d8f;--line:#e1e6ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121820;--card:#1c2530;--ink:#eef2f6;--mute:#9aa7b5;--rose:#d6455d;--roseSoft:#4a2c33;--pred:#4a2c33;--fert:#1d4541;--ovu:#5fd1c2;--line:#2c3846}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 2px}h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.9rem}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.hero{background:var(--rose);color:#fff;border:0}
+.hero .big{font-size:2.2rem;font-weight:700;line-height:1.1}
+.hero p{margin:4px 0 0;opacity:.92}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
+input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--rose);color:#fff;width:100%;margin-top:12px}
+button.ghost{background:transparent;color:var(--rose);border:1px solid var(--rose);margin-top:8px}
+button.sm{width:auto;padding:7px 12px;margin:0;font-size:.82rem}
+button:focus-visible,input:focus-visible,.d:focus-visible{outline:3px solid var(--ovu);outline-offset:2px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-h button{width:40px;margin:0;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dn{font-size:.75rem;color:var(--mute)}
+.d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:.88rem}
+.d.p{background:var(--rose);color:#fff;font-weight:700}
+.d.pp{background:var(--pred)}.d.f{background:var(--fert)}.d.o{background:var(--ovu);color:#fff;font-weight:700}
+.d.t{box-shadow:inset 0 0 0 2px var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem;color:var(--mute)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ev{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}.ev b{display:block}.ev span{color:var(--mute);font-size:.85rem}
+.h{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.h button{width:auto;margin:0;padding:2px 10px;background:transparent;color:var(--mute);border:1px solid var(--line)}
+.note{font-size:.78rem;color:var(--mute)}
+#splash{position:fixed;inset:0;z-index:99;background:#2d1b3d;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 32px env(safe-area-inset-bottom,0px);transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#splash .logo{font-size:3rem;margin-bottom:16px}
+#splash .tx{font-size:1.4rem;font-weight:700;min-height:2.9em;line-height:1.45;white-space:pre-line}
+#splash .tx::after{content:'';display:inline-block;width:2px;height:1.1em;background:#ff6b9d;margin-left:3px;vertical-align:-3px;animation:bl .8s steps(1) infinite}
+#splash .bar{height:5px;border-radius:5px;background:rgba(255,255,255,.18);margin-top:28px;overflow:hidden;max-width:320px}
+#splash .bar i{display:block;height:100%;width:0;background:#ff6b9d;border-radius:5px;transition:width .1s linear}
+#splash .pc{margin-top:8px;font-size:.8rem;opacity:.7}
+@keyframes bl{50%{opacity:0}}
+#splash{overflow-y:auto}
+#sform{margin-top:22px;max-width:320px;opacity:0;pointer-events:none;transition:opacity .5s}
+#sform.show{opacity:1;pointer-events:auto}
+#splash label{color:rgba(255,255,255,.75)}
+#splash input{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25);color-scheme:dark}
+#splash .ghost{color:#ff9bbd;border-color:#ff9bbd}
+#splash button{background:#d63a73}
+#splash button.ghost{background:transparent}
+#splash{background:#16202b;overflow-x:hidden}
+#splash .tx::after,#splash .bar i{background:#ff7a8c}
+#splash button{background:#d6455d}
+#splash .ghost{color:#ff9aa8;border-color:#ff9aa8}
+#splash>*:not(.blob){position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(48px);opacity:.55;pointer-events:none}
+.b1{width:260px;height:260px;background:#d6455d;top:-60px;right:-70px;animation:fl1 9s ease-in-out infinite}
+.b2{width:300px;height:300px;background:#2a9d8f;bottom:-90px;left:-100px;animation:fl2 11s ease-in-out infinite}
+@keyframes fl1{50%{transform:translate(-50px,70px) scale(1.15)}}
+@keyframes fl2{50%{transform:translate(70px,-60px) scale(1.2)}}
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero::before{content:'';position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:pu 2.6s ease-out infinite}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;opacity:.18;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46' viewBox='0 0 200 46'%3E%3Cpath d='M0 23 Q50 0 100 23 T200 23 V46 H0Z' fill='white'/%3E%3C/svg%3E") repeat-x;background-size:200px 46px;animation:wv 6s linear infinite}
+@keyframes pu{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes wv{to{background-position-x:200px}}
+@media (prefers-reduced-motion:reduce){.blob,.hero::before,.hero::after{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{width:auto;margin:0;padding:7px 14px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:.85rem}
+.chip.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+#fout{margin-top:12px;white-space:pre-line}
+button:disabled{opacity:.6}
+textarea{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.qa{margin-top:14px}.qa b{display:block}.qa div{white-space:pre-line;margin-top:2px}
+@media (prefers-reduced-motion:reduce){#splash .tx::after{animation:none}#splash{transition:none}}
+.mascot{display:block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}}
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite"><i class="blob b1"></i><i class="blob b2"></i><div class="logo"><img class="mascot" src="icons/asisten.png" width="150" height="150" alt="Asisten Siklus Ku"></div><div class="tx" id="stx"></div><div class="bar"><i id="sbar"></i></div><div class="pc" id="spc">0%</div><div id="sform"><label for="s">Mulai haid</label><input type="date" id="s"><label for="e">Selesai haid (opsional)</label><input type="date" id="e"><p id="serr" class="note" style="color:#ff9bbd" role="alert"></p><button id="save" type="button">Lihat kalender</button><button class="ghost" id="skip" type="button" style="display:none">Lewati</button></div></div>
+<main>
+<h1>Siklus Ku</h1>
+<p class="sub">Catat haid, lihat perkiraan berikutnya, dan masukkan ke kalendermu.</p>
+
+<section class="card hero" id="hero"></section>
+
+<button class="ghost" id="edit" type="button" style="margin:0 0 14px">Ubah tanggal haid</button>
+
+<section class="card">
+<div class="cal-h"><button class="ghost" id="prev" aria-label="Bulan sebelumnya">‹</button><h2 id="mt" style="margin:0"></h2><button class="ghost" id="next" aria-label="Bulan berikutnya">›</button></div>
+<div class="grid" id="dn"></div><div class="grid" id="g"></div>
+<div class="leg"><span><i style="background:var(--rose)"></i>Haid</span><span><i style="background:var(--pred)"></i>Perkiraan haid</span><span><i style="background:var(--fert)"></i>Masa subur</span><span><i style="background:var(--ovu)"></i>Ovulasi</span></div>
+</section>
+
+<section class="card">
+<h2>Tambah ke kalender</h2>
+<div id="evs"></div>
+<p class="note">Tombol akan membuka Google Calendar dengan acara yang sudah terisi. Tinggal tekan Simpan, lalu otomatis muncul di semua perangkatmu.</p>
+</section>
+
+<section class="card" id="fun" style="display:none"><h2>Fun ✨</h2><p class="note" id="fph"></p><div class="chips" id="moods"></div><button id="fbtn" type="button">Kasih ide seru hari ini</button><div id="fout" aria-live="polite"></div></section>
+<section class="card" id="ask" style="display:none"><h2>Tanya AI</h2><textarea id="askin" rows="2" maxlength="400" placeholder="Misal: kenapa perut sering kram pas haid?" aria-label="Pertanyaanmu"></textarea><button id="askbtn" type="button">Tanya</button><div id="askout" aria-live="polite"></div><p class="note">Jawaban AI hanya info umum, bukan pengganti dokter.</p></section>
+<section class="card"><h2>Data haid</h2><div id="last"></div><div id="hist"></div><p class="note" id="where"></p></section>
+<p class="note">Aplikasi ini hanya perkiraan, bukan alat medis atau KB. Siklus tidak teratur atau nyeri berat, sebaiknya periksa ke dokter.</p>
+</main>
+<script>
+const DAY=864e5,$=id=>document.getElementById(id);
+let data={logs:[],cl:28,pl:5};
+try{const r=localStorage.getItem('siklus');if(r)data=Object.assign(data,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('siklus',JSON.stringify(data))}catch(e){}};
+const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const F=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diff=(a,b)=>Math.round((a-b)/DAY);
+const fmt=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'long'});
+const today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+
+function stats(){
+  const L=[...data.logs].sort((a,b)=>a.s<b.s?-1:1);
+  let cl=+data.cl||28,pl=+data.pl||5;
+  if(L.length>=2){const g=[];for(let i=1;i<L.length;i++){const x=diff(P(L[i].s),P(L[i-1].s));if(x>=15&&x<=60)g.push(x)}
+    if(g.length)cl=Math.round(g.reduce((a,b)=>a+b)/g.length)}
+  const pls=L.filter(l=>l.e).map(l=>diff(P(l.e),P(l.s))+1).filter(x=>x>0&&x<=12);
+  if(pls.length>=1)pl=Math.round(pls.reduce((a,b)=>a+b)/pls.length);
+  return{L,cl,pl};
+}
+function predict(){
+  const{L,cl,pl}=stats();if(!L.length)return null;
+  const last=P(L[L.length-1].s),cycles=[];
+  for(let i=1;i<=6;i++){
+    const s=add(last,cl*i),ov=add(s,-14);
+    cycles.push({s,e:add(s,pl-1),ov,fs:add(ov,-5),fe:add(ov,1)});
+  }
+  return{cycles,cl,pl,last};
+}
+function dayInfo(d){
+  const{L}=stats(),pr=predict(),k=F(d);
+  for(const l of L){const e=l.e?P(l.e):add(P(l.s),stats().pl-1);if(d>=P(l.s)&&d<=e)return'p'}
+  if(pr)for(const c of pr.cycles){
+    if(d>=c.s&&d<=c.e)return'pp';
+    if(F(d)===F(c.ov))return'o';
+    if(d>=c.fs&&d<=c.fe)return'f';
+  }
+  return'';
+}
+function gcal(title,start,end,desc){
+  const f=d=>F(d).replace(/-/g,'');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+f(start)+'/'+f(add(end,1))+'&details='+encodeURIComponent(desc);
+}
+function renderHero(){
+  const pr=predict(),h=$('hero');
+  if(!pr){h.innerHTML='<div class="big">Belum ada data</div><p>Isi tanggal mulai haid terakhirmu di bawah untuk melihat perkiraan.</p>';return}
+  const c=pr.cycles.find(c=>c.e>=today);
+  const n=diff(c.s,today);
+  let t,s;
+  if(n>0){t=n+' hari lagi';s='Perkiraan haid berikutnya mulai '+fmt(c.s)}
+  else if(n===0){t='Hari ini';s='Perkiraan hari pertama haid'}
+  else{t='Hari ke-'+(1-n);s='Perkiraan haid sampai '+fmt(c.e)}
+  h.innerHTML='<div class="big">'+t+'</div><p>'+s+'</p><p>Siklus rata-rata '+pr.cl+' hari, haid '+pr.pl+' hari</p>';
+}
+function renderCal(){
+  $('mt').textContent=view.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  $('dn').innerHTML=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>'<div class="dn">'+x+'</div>').join('');
+  let h='';const first=view.getDay(),n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);
+    h+='<div class="d '+dayInfo(dt)+(F(dt)===F(today)?' t':'')+'">'+d+'</div>'}
+  $('g').innerHTML=h;
+}
+function renderEvs(){
+  const pr=predict(),el=$('evs');
+  if(!pr){el.innerHTML='<p class="note">Catat haid dulu supaya perkiraan muncul di sini.</p>';return}
+  const out=[];
+  pr.cycles.filter(c=>c.e>=today).slice(0,2).forEach(c=>{
+    out.push(['Perkiraan haid',c.s,c.e,'Haid dimulai sekitar '+fmt(c.s)]);
+    out.push(['Masa subur',c.fs,c.fe,'Perkiraan masa subur. Ovulasi sekitar '+fmt(c.ov)]);
+  });
+  el.innerHTML=out.map(o=>'<div class="ev"><div><b>'+o[0]+'</b><span>'+fmt(o[1])+(F(o[1])!==F(o[2])?' – '+fmt(o[2]):'')+'</span></div><a href="'+gcal(o[0],o[1],o[2],o[3])+'" target="_blank" rel="noopener"><button class="sm" type="button">Tambah</button></a></div>').join('');
+}
+function oldHist(){
+  const L=[...data.logs].sort((a,b)=>a.s<b.s?1:-1);
+  $('hist').innerHTML=L.length?L.map(l=>'<div class="h"><span>'+fmt(P(l.s))+(l.e?' – '+fmt(P(l.e)):' (berlangsung)')+'</span><button type="button" data-s="'+l.s+'" aria-label="Hapus">Hapus</button></div>').join(''):'<p class="note">Belum ada catatan.</p>';
+  $('hist').querySelectorAll('button').forEach(b=>b.onclick=()=>{data.logs=data.logs.filter(l=>l.s!==b.dataset.s);save();all()});
+}
+function all(){renderHero();renderCal();renderEvs();renderDb()}
+$('save').onclick=()=>{
+  const s=$('s').value,e=$('e').value;
+  $('serr').textContent='';
+  if(!s){$('serr').textContent='Isi tanggal mulai haid dulu.';return}
+  if(e&&e<s){$('serr').textContent='Tanggal selesai tidak boleh sebelum tanggal mulai.';return}
+  const i=data.logs.findIndex(l=>l.s===s),ne=e||(i>=0?data.logs[i].e:'');
+  if(i>=0)data.logs[i].e=ne;else data.logs.push({s,e:ne});
+  save();if(dbc)dbc.doc(s).set({s,e:ne}).catch(()=>{});all();closeForm();
+};
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()};
+all();
+(function(){
+  const txt='Halo, cantik!\nMenyiapkan siklusmu...',tx=$('stx'),bar=$('sbar'),pc=$('spc'),sp=$('splash');
+  const total=txt.length;let i=0;
+  const t=setInterval(()=>{
+    i++;tx.textContent=txt.slice(0,i);
+    const p=Math.round(i/total*100);bar.style.width=p+'%';pc.textContent=p+'%';
+    if(i>=total){clearInterval(t);setTimeout(()=>$('sform').classList.add('show'),300)}
+  },80);
+})();
+function fillForm(){const L=[...data.logs].sort((a,b)=>a.s<b.s?1:-1)[0];if(L){$('s').value=L.s;$('e').value=L.e||''}$('skip').style.display=data.logs.length?'block':'none'}
+function closeForm(){$('splash').classList.add('out')}
+function openForm(){fillForm();$('serr').textContent='';$('sform').classList.add('show');$('splash').classList.remove('out')}
+fillForm();
+$('edit').onclick=openForm;
+$('skip').onclick=closeForm;
+var dbc=null,pend='';
+function removeLog(s){pend='';data.logs=data.logs.filter(l=>l.s!==s);save();all();fillForm();if(dbc)dbc.doc(s).delete().catch(()=>{$('where').textContent='Gagal menghapus dari akun. Coba lagi.'})}
+function renderDb(){
+  const L=[...data.logs].sort((a,b)=>a.s<b.s?1:-1),el=$('last'),h=$('hist');
+  $('where').textContent=dbc?'Tersimpan di akunmu, jadi tetap ada dan ikut terbuka di perangkat lain.':'Tersimpan di perangkat ini.';
+  if(!L.length){el.innerHTML='<p class="note">Belum ada data haid. Tekan Ubah tanggal haid untuk mencatat.</p>';h.innerHTML='';return}
+  const l=L[0],n=diff(today,P(l.s)),len=l.e?diff(P(l.e),P(l.s))+1:0;
+  el.innerHTML='<div class="ev" style="border:0;padding-top:0"><div><b>Terakhir haid</b><span>'+fmt(P(l.s))+(l.e?' sampai '+fmt(P(l.e)):' (tanggal selesai belum diisi)')+'</span><span style="display:block">'+(n===0?'Hari ini':n+' hari yang lalu')+(len>0?', lama '+len+' hari':'')+'</span></div></div>';
+  h.innerHTML='<p class="note" style="margin:8px 0 0">Riwayat. Salah input? Hapus lalu catat ulang.</p>'+L.map(x=>'<div class="h"><span>'+fmt(P(x.s))+(x.e?' – '+fmt(P(x.e)):'')+'</span><span>'+(pend===x.s?'<button type="button" data-a="no" data-s="'+x.s+'">Batal</button> <button type="button" data-s="'+x.s+'" style="color:var(--rose);border-color:var(--rose)">Yakin hapus?</button>':'<button type="button" data-s="'+x.s+'">Hapus</button>')+'</span></div>').join('');
+  h.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const s=b.dataset.s;if(b.dataset.a==='no'){pend='';renderDb();return}if(pend===s){removeLog(s);return}pend=s;renderDb()};
+}
+(async function(){
+  try{
+    const db=await claude.use('db'),user=await claude.use('user');
+    if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    const col=db.collection('data/users/'+uid);let first=true;const ok=/^\d{4}-\d{2}-\d{2}$/;
+    col.onSnapshot(snap=>{
+      const rows=snap.docs.map(d=>d.data()).filter(r=>r&&ok.test(r.s)&&(!r.e||ok.test(r.e)));
+      if(first){first=false;dbc=col;
+        if(!rows.length&&data.logs.length){data.logs.forEach(l=>col.doc(l.s).set({s:l.s,e:l.e||''}).catch(()=>{}));fillForm();all();return}}
+      data.logs=rows.map(r=>({s:r.s,e:r.e||''}));save();fillForm();all();
+    },()=>{});
+  }catch(e){}
+})();
+(async function(){
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample)return;
+  $('fun').style.display='block';
+  let mood='Biasa aja';
+  const M=['Senang','Capek','Baper','Kesel','Biasa aja'];
+  $('moods').innerHTML=M.map(m=>'<button type="button" class="chip'+(m===mood?' on':'')+'" data-m="'+m+'">'+m+'</button>').join('');
+  $('moods').onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;mood=b.dataset.m;$('moods').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))};
+  function phase(){const pr=predict();if(!pr)return null;const cl=pr.cl,n=((diff(today,pr.last)%cl)+cl)%cl+1,ov=cl-14;
+    const p=n<=pr.pl?'sedang haid':(n>=ov-1&&n<=ov+1?'masa ovulasi':(n<ov?'fase setelah haid':'fase menjelang haid'));return{n,p,cl}}
+  function showPh(){const ph=phase();$('fph').textContent=ph?'Hari ke-'+ph.n+' siklus, '+ph.p+'. Pilih mood-mu dulu.':'Isi tanggal haid dulu biar idenya lebih pas. Pilih mood-mu.'}
+  showPh();
+  $('fbtn').onclick=async()=>{
+    showPh();const ph=phase(),out=$('fout');
+    const ctx=ph?'Hari ke-'+ph.n+' dari siklus '+ph.cl+' hari, '+ph.p:'Belum ada data siklus';
+    out.textContent='Lagi mikir ide seru...';$('fbtn').disabled=true;
+    try{
+      const r=await sample('Kamu teman cewek yang asik dan hangat. Tulis dalam bahasa Indonesia gaul yang santai. Konteks: '+ctx+'. Mood hari ini: '+mood+'. Berikan: 1 sapaan singkat, 1 ide makanan atau minuman, 1 aktivitas ringan yang seru, 1 afirmasi lucu. Maksimal 70 kata, teks biasa tanpa markdown dan tanpa daftar bernomor. Ini bukan saran medis, jangan mendiagnosis.',{onText:({text})=>{out.textContent=text},cache:false});
+      out.textContent=r.text;
+    }catch(e){out.textContent=e&&e.code==='not_granted'?'Fitur AI belum diizinkan. Coba lagi dan pilih Izinkan.':(e&&e.code==='rate_limited'?'Terlalu sering, tunggu sebentar ya.':'Gagal bikin ide. Coba lagi.')}
+    $('fbtn').disabled=false;
+  };
+  $('ask').style.display='block';
+  const hist=[];
+  $('askbtn').onclick=async()=>{
+    const q=$('askin').value.trim();if(!q)return;
+    const ph=phase(),ctx=ph?'hari ke-'+ph.n+' dari siklus '+ph.cl+' hari, '+ph.p:'belum ada data siklus';
+    const content=hist.length===0?'Kamu asisten ramah di aplikasi pelacak haid. Jawab dalam bahasa Indonesia santai, singkat (maksimal 120 kata), teks biasa tanpa markdown. Kamu bukan dokter: jangan mendiagnosis dan jangan menyarankan obat atau dosis. Untuk nyeri hebat, pendarahan berlebihan, telat haid lama, atau gejala yang mengkhawatirkan, sarankan periksa ke dokter. Konteks pengguna: '+ctx+'. Pertanyaan: '+q:q;
+    const box=document.createElement('div');box.className='qa';
+    const qe=document.createElement('b'),ae=document.createElement('div');
+    qe.textContent=q;ae.textContent='Lagi mikir...';box.append(qe,ae);$('askout').prepend(box);
+    $('askin').value='';$('askbtn').disabled=true;
+    try{
+      const r=await sample([...hist,{role:'user',content}],{onText:({text})=>{ae.textContent=text},cache:false});
+      ae.textContent=r.text;hist.push({role:'user',content},{role:'assistant',content:r.text});
+      if(hist.length>6)hist.splice(2,2);
+    }catch(e){ae.textContent=e&&e.code==='not_granted'?'Fitur AI belum diizinkan. Coba lagi dan pilih Izinkan.':(e&&e.code==='rate_limited'?'Terlalu sering, tunggu sebentar ya.':'Gagal menjawab. Coba lagi.')}
+    $('askbtn').disabled=false;
+  };
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}</script>
+</body>
+</html>
